@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ипотечный калькулятор</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Декоративный орнамент сверху -->
+        <div class="ornament-top"></div>
+        
+        <header class="main-header">
+            <div class="header-decoration"></div>
+            <h1 class="main-title">Ипотечный Калькулятор</h1>
+            <p class="subtitle">Расчёт графика платежей с учётом досрочного погашения</p>
+            <div class="header-decoration"></div>
+        </header>
+        
+        <main class="main-content">
+            <div class="calculator-wrapper">
+                <!-- Панель ввода данных -->
+                <section class="input-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-ornament">❧</span>
+                            Параметры кредита
+                            <span class="title-ornament">❧</span>
+                        </h2>
+                    </div>
+                    
+                    <form id="calculatorForm" class="calculator-form">
+                        <!-- Сумма кредита -->
+                        <div class="form-group">
+                            <label for="loanAmount" class="form-label">
+                                <span class="label-icon">₽</span>
+                                Сумма кредита
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" 
+                                       id="loanAmount" 
+                                       name="loanAmount" 
+                                       placeholder="Введите сумму"
+                                       min="1"
+                                       step="10000"
+                                       required
+                                       class="form-input">
+                                <span class="input-decoration"></span>
+                            </div>
+                            <span class="error-message" id="loanAmountError"></span>
+                        </div>
+                        
+                        <!-- Срок кредита -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">⏱</span>
+                                Срок кредита
+                            </label>
+                            <div class="term-inputs">
+                                <div class="term-field">
+                                    <input type="number" 
+                                           id="termYears" 
+                                           name="termYears" 
+                                           placeholder="Лет"
+                                           min="0"
+                                           max="50"
+                                           class="form-input term-input">
+                                    <label class="term-label">лет</label>
+                                </div>
+                                <div class="term-field">
+                                    <input type="number" 
+                                           id="termMonths" 
+                                           name="termMonths" 
+                                           placeholder="Мес."
+                                           min="0"
+                                           max="11"
+                                           class="form-input term-input">
+                                    <label class="term-label">мес.</label>
+                                </div>
+                            </div>
+                            <span class="error-message" id="termError"></span>
+                        </div>
+                        
+                        <!-- Процентная ставка -->
+                        <div id="rateSection" class="form-group rate-section">
+                            <div class="rate-header">
+                                <label for="annualRate" class="form-label">
+                                    <span class="label-icon">%</span>
+                                    Процентная ставка (годовая)
+                                </label>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="number" 
+                                       id="annualRate" 
+                                       name="annualRate" 
+                                       placeholder="Ставка"
+                                       min="0"
+                                       max="50"
+                                       step="0.1"
+                                       class="form-input">
+                                <span class="input-suffix">%</span>
+                                <span class="input-decoration"></span>
+                            </div>
+                            
+                            <!-- Чекбокс 0% -->
+                            <div class="checkbox-wrapper zero-percent-wrapper">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="zeroPercent" class="checkbox-input">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">0% годовых</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Кнопка Рассрочка -->
+                        <div class="installment-wrapper">
+                            <button type="button" id="installmentBtn" class="installment-btn">
+                                <span class="btn-icon">⚜</span>
+                                <span class="btn-text">Рассрочка</span>
+                                <span class="btn-icon">⚜</span>
+                            </button>
+                            <p class="installment-hint">Нажмите, если покупаете в рассрочку без процентов</p>
+                        </div>
+                        
+                        <!-- Секция досрочных платежей -->
+                        <div class="early-payments-section">
+                            <div class="section-header">
+                                <h3 class="section-title">
+                                    <span class="title-ornament-small">✦</span>
+                                    Досрочные платежи
+                                    <span class="title-ornament-small">✦</span>
+                                </h3>
+                                <button type="button" id="addEarlyPayment" class="add-btn">
+                                    <span>+</span> Добавить платёж
+                                </button>
+                            </div>
+                            
+                            <div id="earlyPaymentsContainer" class="early-payments-container">
+                                <!-- Досрочные платежи будут добавляться сюда -->
+                            </div>
+                        </div>
+                        
+                        <!-- Кнопка расчёта -->
+                        <div class="calculate-wrapper">
+                            <button type="submit" class="calculate-btn">
+                                <span class="btn-border"></span>
+                                <span class="btn-content">
+                                    <span class="btn-text">Рассчитать</span>
+                                    <span class="btn-icon">→</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                
+                <!-- Панель результатов -->
+                <section id="resultsPanel" class="results-panel hidden">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-ornament">❧</span>
+                            Результаты расчёта
+                            <span class="title-ornament">❧</span>
+                        </h2>
+                    </div>
+                    
+                    <!-- Итоговые метрики -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">💰</div>
+                            <div class="metric-value" id="metricLoanAmount">-</div>
+                            <div class="metric-label">Сумма кредита</div>
+                        </div>
+                        <div class="metric-card highlight">
+                            <div class="metric-icon">📅</div>
+                            <div class="metric-value" id="metricTerm">-</div>
+                            <div class="metric-label">Срок кредита</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">💳</div>
+                            <div class="metric-value" id="metricPayment">-</div>
+                            <div class="metric-label">Ежемесячный платёж</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">📈</div>
+                            <div class="metric-value" id="metricRate">-</div>
+                            <div class="metric-label">Процентная ставка</div>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-icon">⚠</div>
+                            <div class="metric-value" id="metricOverpayment">-</div>
+                            <div class="metric-label">Переплата</div>
+                        </div>
+                        <div class="metric-card total">
+                            <div class="metric-icon">🏆</div>
+                            <div class="metric-value" id="metricTotal">-</div>
+                            <div class="metric-label">Итого к выплате</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Кнопка экспорта -->
+                    <div class="export-wrapper">
+                        <button type="button" id="exportExcelBtn" class="export-btn">
+                            <span class="btn-icon">📊</span>
+                            <span class="btn-text">Скачать в Excel</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Таблица графика -->
+                    <div class="schedule-wrapper">
+                        <h3 class="schedule-title">
+                            <span class="title-ornament-small">❦</span>
+                            График платежей
+                            <span class="title-ornament-small">❦</span>
+                        </h3>
+                        
+                        <div class="table-container">
+                            <table id="scheduleTable" class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>Месяц</th>
+                                        <th>Дата</th>
+                                        <th>Платёж</th>
+                                        <th>Основной долг</th>
+                                        <th>Проценты</th>
+                                        <th>Досрочный платёж</th>
+                                        <th>Остаток долга</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleBody">
+                                    <!-- Данные будут добавлены через JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Декоративный орнамент снизу -->
+        <div class="ornament-bottom"></div>
+        
+        <footer class="main-footer">
+            <p>Ипотечный калькулятор © 2024</p>
+        </footer>
+    </div>
+    
+    <!-- Уведомления об ошибках -->
+    <div id="notificationContainer" class="notification-container"></div>
+    
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+</body>
+</html>

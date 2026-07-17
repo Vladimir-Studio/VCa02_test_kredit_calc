@@ -1,0 +1,1090 @@
+/* ========================================
+   ИПОТЕЧНЫЙ КАЛЬКУЛЯТОР - СТИЛЬ БАРОККО
+   ======================================== */
+
+/* CSS переменные */
+:root {
+    /* Основные цвета барокко */
+    --burgundy: #722F37;
+    --burgundy-dark: #4A1C23;
+    --burgundy-light: #8B3A44;
+    --gold: #D4AF37;
+    --gold-light: #F4D03F;
+    --gold-dark: #B8860B;
+    --forest-green: #228B22;
+    --forest-dark: #1C6B1C;
+    
+    /* Нейтральные цвета */
+    --cream: #FDF5E6;
+    --ivory: #FFFFF0;
+    --dark-brown: #3C2415;
+    --light-brown: #8B7355;
+    
+    /* Фоны */
+    --bg-primary: linear-gradient(135deg, #2C1810 0%, #1A0F0A 50%, #2C1810 100%);
+    --bg-panel: linear-gradient(180deg, rgba(114, 47, 55, 0.15) 0%, rgba(44, 24, 16, 0.9) 100%);
+    --bg-card: rgba(253, 245, 230, 0.95);
+    
+    /* Тени */
+    --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.3);
+    --shadow-deep: 0 10px 40px rgba(0, 0, 0, 0.5);
+    --shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    
+    /* Границы */
+    --border-gold: 2px solid var(--gold);
+    --border-ornate: 3px double var(--gold);
+    
+    /* Шрифты */
+    --font-title: 'Playfair Display', 'Times New Roman', serif;
+    --font-body: 'Cormorant Garamond', 'Georgia', serif;
+    
+    /* Анимации */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Сброс стилей */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Базовые стили */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ
+   ======================================== */
+
+.page-wrapper {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Орнаменты сверху и снизу */
+.ornament-top,
+.ornament-bottom {
+    height: 60px;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 20px,
+            rgba(212, 175, 55, 0.1) 20px,
+            rgba(212, 175, 55, 0.1) 40px
+        );
+    position: relative;
+    margin: -20px -20px 20px -20px;
+}
+
+.ornament-bottom {
+    margin: 20px -20px -20px -20px;
+}
+
+.ornament-top::before,
+.ornament-bottom::before {
+    content: '❦ ❦ ❦ ❦ ❦ ❦ ❦ ❦ ❦ ❦ ❦ ❦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    font-size: 1.5rem;
+    letter-spacing: 20px;
+    white-space: nowrap;
+    text-shadow: var(--shadow-gold);
+}
+
+.ornament-bottom::before {
+    content: '✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+}
+
+/* ========================================
+   ЗАГОЛОВОК
+   ======================================== */
+
+.main-header {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 30px;
+}
+
+.header-decoration {
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold) 20%,
+        var(--gold-light) 50%,
+        var(--gold) 80%,
+        transparent
+    );
+    margin: 20px auto;
+    max-width: 600px;
+    position: relative;
+}
+
+.header-decoration::before {
+    content: '❧';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--dark-brown);
+    padding: 0 15px;
+    color: var(--gold);
+    font-size: 1.8rem;
+}
+
+.main-title {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(212, 175, 55, 0.3);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--cream);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* ========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ======================================== */
+
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.calculator-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ========================================
+   ПАНЕЛИ
+   ======================================== */
+
+.input-panel,
+.results-panel {
+    background: var(--bg-panel);
+    border: var(--border-ornate);
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+    box-shadow: var(--shadow-deep), var(--shadow-gold);
+}
+
+.input-panel::before,
+.results-panel::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.panel-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.panel-title {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.title-ornament {
+    color: var(--gold-light);
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   ФОРМА
+   ======================================== */
+
+.calculator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.label-icon {
+    color: var(--gold);
+    font-size: 1.3rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    background: rgba(253, 245, 230, 0.1);
+    border: 2px solid var(--gold-dark);
+    border-radius: 8px;
+    color: var(--cream);
+    transition: var(--transition-medium);
+}
+
+.form-input::placeholder {
+    color: rgba(253, 245, 230, 0.5);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--gold-light);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    background: rgba(253, 245, 230, 0.15);
+}
+
+.form-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.input-suffix {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Поля срока */
+.term-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.term-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.term-input {
+    text-align: center;
+    padding-right: 50px;
+}
+
+.term-label {
+    position: absolute;
+    right: 15px;
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   ЧЕКБОКС
+   ======================================== */
+
+.checkbox-wrapper {
+    margin-top: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-input {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.checkbox-custom::before {
+    content: '✓';
+    font-size: 1.2rem;
+    color: var(--gold);
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.checkbox-input:checked + .checkbox-custom {
+    background: var(--gold);
+}
+
+.checkbox-input:checked + .checkbox-custom::before {
+    opacity: 1;
+    color: var(--dark-brown);
+}
+
+.checkbox-text {
+    color: var(--cream);
+    font-size: 1rem;
+}
+
+.zero-percent-wrapper {
+    padding: 10px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 8px;
+    border: 1px dashed var(--gold-dark);
+}
+
+/* ========================================
+   КНОПКА РАССРОЧКА
+   ======================================== */
+
+.installment-wrapper {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.installment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 30px;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold);
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.installment-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.2),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.installment-btn:hover::before {
+    left: 100%;
+}
+
+.installment-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-gold);
+}
+
+.installment-btn.active {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+    color: var(--dark-brown);
+}
+
+.installment-btn .btn-icon {
+    font-size: 1.4rem;
+}
+
+.installment-hint {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--cream);
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* Скрытие секции ставки */
+.rate-section.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   ДОСРОЧНЫЕ ПЛАТЕЖИ
+   ======================================== */
+
+.early-payments-section {
+    margin-top: 10px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-ornament-small {
+    font-size: 0.9rem;
+}
+
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 15px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--cream);
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.add-btn:hover {
+    background: rgba(212, 175, 55, 0.3);
+}
+
+.add-btn span {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.early-payments-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.early-payments-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.early-payments-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.early-payments-container::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 4px;
+}
+
+/* Карточка досрочного платежа */
+.early-payment-card {
+    background: rgba(253, 245, 230, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 10px;
+    padding: 15px;
+    position: relative;
+}
+
+.early-payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.early-payment-number {
+    font-family: var(--font-title);
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.remove-early-payment {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(139, 0, 0, 0.3);
+    border: 1px solid #8B0000;
+    border-radius: 50%;
+    color: #FFD4D4;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-size: 1.2rem;
+}
+
+.remove-early-payment:hover {
+    background: rgba(139, 0, 0, 0.6);
+}
+
+.early-payment-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.early-payment-fields .field-full {
+    grid-column: 1 / -1;
+}
+
+.early-payment-fields .field-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--cream);
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.early-payment-fields select,
+.early-payment-fields input {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background: rgba(253, 245, 230, 0.1);
+    border: 1px solid var(--gold-dark);
+    border-radius: 5px;
+    color: var(--cream);
+}
+
+.early-payment-fields select {
+    cursor: pointer;
+}
+
+.early-payment-fields select option {
+    background: var(--dark-brown);
+}
+
+/* ========================================
+   КНОПКА РАСЧЁТА
+   ======================================== */
+
+.calculate-wrapper {
+    margin-top: 10px;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 18px 30px;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark-brown);
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-medium);
+}
+
+.calculate-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 10px 30px rgba(212, 175, 55, 0.4),
+        0 0 50px rgba(212, 175, 55, 0.2);
+}
+
+.calculate-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+}
+
+/* ========================================
+   РЕЗУЛЬТАТЫ
+   ======================================== */
+
+.results-panel.hidden {
+    display: none;
+}
+
+/* Метрики */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+}
+
+.metric-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.metric-value {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--burgundy-dark);
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: var(--light-brown);
+    font-weight: 600;
+}
+
+.metric-card.highlight {
+    background: linear-gradient(135deg, #FFE4B5 0%, #FDF5E6 100%);
+    border-color: var(--gold-light);
+}
+
+.metric-card.warning {
+    background: linear-gradient(135deg, #FFE4E1 0%, #FDF5E6 100%);
+}
+
+.metric-card.warning .metric-value {
+    color: #8B0000;
+}
+
+.metric-card.total {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    border-color: var(--gold-dark);
+}
+
+.metric-card.total .metric-value {
+    font-size: 1.8rem;
+    color: var(--dark-brown);
+}
+
+.metric-card.total .metric-label {
+    color: var(--burgundy-dark);
+}
+
+/* Кнопка экспорта */
+.export-wrapper {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--cream);
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-green) 100%);
+    border: 2px solid #90EE90;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition-medium);
+}
+
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(34, 139, 34, 0.4);
+}
+
+.export-btn .btn-icon {
+    font-size: 1.3rem;
+}
+
+/* Таблица */
+.schedule-wrapper {
+    margin-top: 20px;
+}
+
+.schedule-title {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.table-container {
+    background: var(--bg-card);
+    border: var(--border-ornate);
+    border-radius: 10px;
+    overflow: hidden;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.schedule-table thead {
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.schedule-table th {
+    padding: 12px 10px;
+    text-align: center;
+    color: var(--gold);
+    font-family: var(--font-title);
+    font-weight: 600;
+    border-bottom: 2px solid var(--gold);
+}
+
+.schedule-table td {
+    padding: 10px;
+    text-align: right;
+    color: var(--dark-brown);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.schedule-table td:first-child,
+.schedule-table td:nth-child(2) {
+    text-align: center;
+}
+
+.schedule-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.schedule-table tbody tr.has-early-payment {
+    background: rgba(212, 175, 55, 0.2);
+}
+
+.schedule-table tbody tr.has-early-payment td {
+    font-weight: 600;
+}
+
+/* ========================================
+   УВЕДОМЛЕНИЯ
+   ======================================== */
+
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--cream);
+    box-shadow: var(--shadow-deep);
+    animation: slideIn 0.3s ease;
+    max-width: 350px;
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+    border: 2px solid #FFD4D4;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-green) 100%);
+    border: 2px solid #90EE90;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   СООБЩЕНИЯ ОБ ОШИБКАХ
+   ======================================== */
+
+.error-message {
+    display: block;
+    color: #FFD4D4;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ
+   ======================================== */
+
+@media (max-width: 1200px) {
+    .calculator-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .metric-card.total {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .page-wrapper {
+        padding: 10px;
+    }
+    
+    .ornament-top,
+    .ornament-bottom {
+        height: 40px;
+        margin: -10px -10px 10px -10px;
+    }
+    
+    .ornament-bottom {
+        margin: 10px -10px -10px -10px;
+    }
+    
+    .ornament-top::before,
+    .ornament-bottom::before {
+        letter-spacing: 10px;
+        font-size: 1.2rem;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .input-panel,
+    .results-panel {
+        padding: 15px;
+    }
+    
+    .input-panel::before,
+    .results-panel::before {
+        display: none;
+    }
+    
+    .term-inputs {
+        grid-template-columns: 1fr;
+    }
+    
+    .installment-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .metric-card {
+        padding: 12px;
+    }
+    
+    .metric-value {
+        font-size: 1.2rem;
+    }
+    
+    .schedule-table {
+        font-size: 0.85rem;
+    }
+    
+    .schedule-table th,
+    .schedule-table td {
+        padding: 8px 5px;
+    }
+    
+    .early-payment-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 1.6rem;
+    }
+    
+    .panel-title {
+        font-size: 1.3rem;
+    }
+    
+    .title-ornament {
+        display: none;
+    }
+    
+    .calculate-btn {
+        padding: 15px 20px;
+        font-size: 1.1rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .add-btn {
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   ПЕЧАТЬ
+   ======================================== */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .ornament-top,
+    .ornament-bottom,
+    .main-header,
+    .calculate-wrapper,
+    .export-wrapper,
+    .notification-container,
+    .add-btn,
+    .remove-early-payment {
+        display: none;
+    }
+    
+    .input-panel {
+        display: none;
+    }
+    
+    .results-panel {
+        border: 1px solid black;
+        box-shadow: none;
+    }
+    
+    .metric-card {
+        background: white;
+        border: 1px solid black;
+    }
+    
+    .schedule-table thead {
+        background: #ddd;
+    }
+}
